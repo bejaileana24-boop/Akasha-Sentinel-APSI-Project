@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akasha Sentinel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="css/js/app.js" defer></script>
+</head>
+<body>
+
+    <div class="sparkles" aria-hidden="true">
+        <span>✦</span><span>✧</span>
+        <span>✦</span><span>✧</span>
+        <span>✦</span><span>✧</span>
+        <span>✦</span><span>✧</span>
+    </div>
+
+    <header class="topbar">
+        <a href="/" class="logo">✧ AKASHA SENTINEL</a>
+    </header>
+
+    <main class="main-content">
+
+        <section class="intro">
+            <div class="eyebrow">✦ YOUR DIGITAL SPACE ✦</div>
+
+            <div class="aranara">
+                <img src="css/images/aranara.png.png" alt="Akasha Sentinel mascot">
+            </div>
+
+            <h1>
+                Welcome to<br>
+                <span>Akasha Sentinel</span>
+            </h1>
+
+            <div class="intro-description">
+                <p>Your security, our priority.</p>
+                <p>A safer digital environment starts here.</p>
+            </div>
+        </section>
+
+        <section class="login-card">
+            <div class="card-header">
+                <span>✧ MEMBER ACCESS ✧</span>
+                <span class="card-version">v1.0</span>
+            </div>
+
+            <div class="card-content">
+
+                <div class="card-icon">✧</div>
+
+                <h2 id="form-title">Welcome back!</h2>
+                <p class="form-description" id="form-description">
+                    Enter your credentials to continue.
+                </p>
+
+                <!-- LOGIN FORM -->
+                <form id="login-form">
+
+                    <div class="form-group">
+                        <label for="email">EMAIL ADDRESS</label>
+                        <input type="email" id="email"
+                               placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">PASSWORD</label>
+                        <input type="password" id="password"
+                               placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        LOGIN <span>✧</span>
+                    </button>
+
+                    <p class="form-switch">
+                        <a href="/forgot-password.html">Forgot password?</a>
+                    </p>
+
+                    <p class="form-switch">
+                        Don't have an account?
+                        <button type="button" id="show-register">REGISTER</button>
+                    </p>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form id="register-form" class="hidden">
+
+                    <div class="form-group">
+                        <label for="register-email">EMAIL ADDRESS</label>
+                        <input type="email" id="register-email"
+                               placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                         <label for="register-password">PASSWORD</label>
+                         <input type="password" id="register-password"
+                        placeholder="Create a password"
+                         minlength="9" required>
+
+                         <ul class="password-requirements">
+                         <li id="length-rule">✧ At least 9 characters</li>
+                        <li id="special-rule">✧ One special character (@, $, !)</li>
+                        <li id="number-rule">✧ At least two numbers</li>
+                         <li id="uppercase-rule">✧ One uppercase letter</li>
+                        <li id="lowercase-rule">✧ One lowercase letter</li>
+                        </ul>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm-password">CONFIRM PASSWORD</label>
+                        <input type="password" id="confirm-password"
+                               placeholder="Repeat your password" required>
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        CREATE ACCOUNT <span>✧</span>
+                    </button>
+
+                    <p class="form-switch">
+                        Already have an account?
+                        <button type="button" id="show-login">LOGIN</button>
+                    </p>
+                </form>
+
+                <!-- 2FA LOGIN FORM -->
+                <form id="twofa-form" class="hidden">
+
+                    <div class="form-group">
+                        <label for="token">AUTHENTICATION CODE</label>
+                        <input type="text" id="token"
+                               placeholder="000000"
+                               inputmode="numeric"
+                               maxlength="6"
+                               pattern="[0-9]{6}" required>
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        VERIFY CODE <span>✧</span>
+                    </button>
+
+                </form>
+
+                <p id="message" class="message" role="status"></p>
+
+                <div class="card-footer">
+                    <span>✦</span>
+                    PROTECTED BY AKASHA SENTINEL
+                    <span>✦</span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>AKASHA SENTINEL © 2026</span>
+        <span>MADE FOR A SAFER DIGITAL WORLD ✧</span>
+    </footer>
+
+</body>
+</html>

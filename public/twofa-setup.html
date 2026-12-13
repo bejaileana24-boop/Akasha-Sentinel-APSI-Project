@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akasha Sentinel - 2FA Setup</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="css/js/twofa-setup.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <h1>AKASHA SENTINEL</h1>
+    </header>
+
+    <main class="main-content">
+        <section class="login-card">
+            <h2>SECURITY SETUP</h2>
+            <p>Scan this QR code with your authenticator app.</p>
+
+            <div id="qr-container">
+                <p id="qr-loading">Generating QR code...</p>
+                <img id="qr-image" class="hidden" alt="2FA QR Code">
+            </div>
+
+            <form id="setup-form">
+                <label for="token">Authentication code</label>
+                <input
+                    type="text"
+                    id="token"
+                    name="token"
+                    placeholder="Enter 6-digit code"
+                    maxlength="6"
+                    inputmode="numeric"
+                    required
+                >
+
+                <button type="submit" class="login-button">
+                    VERIFY AND ENABLE 2FA
+                </button>
+            </form>
+
+            <p id="message" class="message"></p>
+        </section>
+    </main>
+</body>
+</html>

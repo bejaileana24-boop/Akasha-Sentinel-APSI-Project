@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akasha Sentinel - Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="css/js/admin.js" defer></script>
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-topbar">
+        <a href="/admin.html" class="admin-logo">
+            <span class="logo-gem">◆</span>
+            AKASHA <span>SENTINEL</span>
+        </a>
+
+        <div class="topbar-right">
+            <div class="secure-status">
+                <span class="status-dot"></span>
+                SYSTEM SECURE
+            </div>
+
+            <button id="logout-button" class="admin-logout">
+                LOG OUT
+            </button>
+        </div>
+    </header>
+
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar">
+            <div class="sidebar-heading">// NAVIGATION</div>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#users" class="nav-link">
+                    <span>♙</span> Users
+                </a>
+
+                <a href="#login-attempts" class="nav-link">
+                    <span>◉</span> Login Attempts
+                </a>
+
+                <a href="#security" class="nav-link">
+                    <span>◈</span> Security
+                </a>
+
+                <a href="#activity" class="nav-link">
+                    <span>▤</span> Activity Logs
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-heading">// ADMIN SESSION</div>
+                <p>Administrator</p>
+                <p>ID: <span id="admin-id">--</span></p>
+                <p>ROLE: <span id="admin-role">ADMIN</span></p>
+
+                <div class="sidebar-online">
+                    <span class="status-dot"></span> ONLINE
+                </div>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+
+            <div class="dashboard-heading" id="overview">
+                <div>
+                    <p class="section-eyebrow">// AKASHA CONTROL CENTER</p>
+                    <h1>ADMIN DASHBOARD</h1>
+                    <p class="dashboard-subtitle">
+                        Security overview and system management.
+                    </p>
+                </div>
+
+                <div class="dashboard-date">
+                    SYSTEM STATUS<br>
+                    <span>OPERATIONAL</span>
+                </div>
+            </div>
+
+            <div id="dashboard-message" class="message">
+                Loading dashboard...
+            </div>
+
+            <div id="dashboard-content" class="hidden">
+
+                <!-- STATISTICS -->
+                <section class="stats-grid">
+
+                    <article class="stat-card stat-mint">
+                        <p>TOTAL USERS</p>
+                        <h2 id="stat-total">--</h2>
+                        <span>Registered accounts</span>
+                    </article>
+
+                    <article class="stat-card stat-green">
+                        <p>ACTIVE ACCOUNTS</p>
+                        <h2 id="stat-active">--</h2>
+                        <span>Currently enabled</span>
+                    </article>
+
+                    <article class="stat-card stat-pink">
+                        <p>INACTIVE ACCOUNTS</p>
+                        <h2 id="stat-inactive">--</h2>
+                        <span>Deactivated accounts</span>
+                    </article>
+
+                    <article class="stat-card stat-gold">
+                        <p>2FA ENABLED</p>
+                        <h2 id="stat-2fa">--</h2>
+                        <span>Protected accounts</span>
+                    </article>
+
+                    <!-- NEW: FAILED LOGINS -->
+                    <article class="stat-card stat-pink">
+                        <p>FAILED LOGINS</p>
+                        <h2 id="stat-failed">--</h2>
+                        <span>Last 50 attempts</span>
+                    </article>
+
+                    <!-- NEW: HIGH SEVERITY EVENTS -->
+                    <article class="stat-card stat-gold">
+                        <p>HIGH SEVERITY EVENTS</p>
+                        <h2 id="stat-high">--</h2>
+                        <span>Last 50 security events</span>
+                    </article>
+
+                </section>
+
+                <!-- USER MANAGEMENT -->
+                <section class="admin-panel" id="users">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="section-eyebrow">// ACCOUNT CONTROL</p>
+                            <h2>USER MANAGEMENT</h2>
+                        </div>
+
+                        <span class="panel-tag">REGISTERED USERS</span>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>EMAIL ADDRESS</th>
+                                    <th>ROLE</th>
+                                    <th>STATUS</th>
+                                    <th>2FA</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="users-table-body">
+                                <tr>
+                                    <td colspan="6">Loading users...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+                <!-- LOGIN ATTEMPTS -->
+                <section class="admin-panel" id="login-attempts">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="section-eyebrow">// AUTHENTICATION MONITORING</p>
+                            <h2>LOGIN ATTEMPTS</h2>
+                        </div>
+
+                        <span class="panel-tag">LAST 50 ATTEMPTS</span>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th>EMAIL</th>
+                                    <th>IP ADDRESS</th>
+                                    <th>DATE</th>
+                                    <th>RESULT</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="login-attempts-body">
+                                <tr>
+                                    <td colspan="4">Loading attempts...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+                <!-- SECURITY -->
+                <section class="admin-panel" id="security">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="section-eyebrow">// SYSTEM PROTECTION</p>
+                            <h2>SECURITY OVERVIEW</h2>
+                        </div>
+                    </div>
+
+                    <div class="security-grid">
+
+                        <div class="security-item">
+                            <span class="security-icon">◆</span>
+                            <div>
+                                <h3>Authentication</h3>
+                                <p>Password protection active</p>
+                            </div>
+                            <span class="security-label">ACTIVE</span>
+                        </div>
+
+                        <div class="security-item">
+                            <span class="security-icon">◈</span>
+                            <div>
+                                <h3>Two-Factor Authentication</h3>
+                                <p>Authenticator verification</p>
+                            </div>
+                            <span class="security-label">ACTIVE</span>
+                        </div>
+
+                        <div class="security-item">
+                            <span class="security-icon">▣</span>
+                            <div>
+                                <h3>Session Management</h3>
+                                <p>Session expiration enabled</p>
+                            </div>
+                            <span class="security-label">ACTIVE</span>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- SECURITY LOGS -->
+                <section class="admin-panel" id="activity">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="section-eyebrow">// SECURITY MONITORING</p>
+                            <h2>SECURITY LOGS</h2>
+                        </div>
+
+                        <span class="panel-tag">LAST 50 EVENTS</span>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th>USER</th>
+                                    <th>EVENT</th>
+                                    <th>DESCRIPTION</th>
+                                    <th>IP ADDRESS</th>
+                                    <th>SEVERITY</th>
+                                    <th>DATE</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="security-logs-body">
+                                <tr>
+                                    <td colspan="6">Loading security logs...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="admin-footer">
+                AKASHA SENTINEL <span>◆</span> SECURITY MANAGEMENT SYSTEM
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>
