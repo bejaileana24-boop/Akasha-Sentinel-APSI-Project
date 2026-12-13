@@ -1,5 +1,6 @@
 
 require('dotenv').config();
+
 const path = require('path');
 const express = require('express');
 const helmet = require('helmet');
@@ -10,13 +11,17 @@ const authRoutes = require('./routes/auth');
 const adminRoutes = require('./routes/admin');
 const twoFactorRoutes = require('./routes/twoFactor');
 
+const {
+    requireAuth,
+    require2FA,
+    requireRole
+} = require('./middleware/authMiddleware');
+
 const app = express();
 const PORT = 3001;
 
 app.use(helmet());
 app.use(express.json());
-app.use(express.static('public'));
-app.use(express.static(path.join(__dirname, 'public')));
 
 // SESSION MIDDLEWARE
 app.use(session({
@@ -35,13 +40,46 @@ app.use(session({
     }
 }));
 
-// ROUTES - AFTER SESSION MIDDLEWARE
+// API ROUTES
 app.use('/auth', authRoutes);
 app.use('/admin', adminRoutes);
 app.use('/2fa', twoFactorRoutes);
 
-console.log('AUTH ROUTES LOADED');
+// PROTECTED USER PAGE
+app.get(
+    '/home.html',
+    requireAuth,
+    require2FA,
+    requireRole('user'),
+    (req, res) => {
+        res.sendFile(path.join(__dirname, 'public', 'home.html'));
+    }
+);
 
+// PROTECTED ADMIN PAGE
+app.get(
+    '/admin.html',
+    requireAuth,
+    require2FA,
+    requireRole('admin'),
+    (req, res) => {
+        res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+    }
+);
+
+// PROTECTED 2FA SETUP PAGE
+app.get(
+    '/twofa-setup.html',
+    requireAuth,
+    (req, res) => {
+        res.sendFile(path.join(__dirname, 'public', 'twofa-setup.html'));
+    }
+);
+
+// PUBLIC STATIC FILES
+app.use(express.static(path.join(__dirname, 'public')));
+
+console.log('AUTH ROUTES LOADED');
 
 app.listen(PORT, () => {
     console.log(`Akasha Sentinel running at http://localhost:${PORT}`);
